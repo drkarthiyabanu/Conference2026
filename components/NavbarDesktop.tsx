@@ -60,8 +60,13 @@ const NavbarDesktop: React.FC<Props> = ({ links }) => {
             return;
         }
 
-         if (pathname.startsWith("/ignite")) {
+        if (pathname.startsWith("/ignite")) {
             setActiveLink("Ignite 2026");
+            return;
+        }
+
+        if (pathname.startsWith("/summit")) {
+            setActiveLink("Summit 2027");
             return;
         }
 
