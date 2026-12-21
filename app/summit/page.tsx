@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 const email = "techsummitinspire@gmail.com";
+const venueMap = "https://www.google.com/maps/search/?api=1&query=IIT+Madras+Research+Park+Chennai";
 const enquiry = new URLSearchParams({
   subject: "Inspire Tech Summit 2027 – delegate pass",
   body: "Please send me the registration and payment details for a delegate pass.",
@@ -171,8 +172,11 @@ export default function SummitPage() {
               <div>
                 <h3>IIT Madras Research Park</h3>
                 <p>MGR Film City Road, Kanagam, Tharamani,<br />Chennai – 600 113, India</p>
-                <a className={styles.link} href="https://www.google.com/maps/search/?api=1&query=IIT+Madras+Research+Park+Chennai" target="_blank" rel="noopener noreferrer">
-                  Get directions <ArrowUpRight aria-hidden size={18} />
+                <a className="mt-3 block w-fit" href={venueMap} target="_blank" rel="noopener noreferrer">
+                  <span className={styles.link}>Get directions <ArrowUpRight aria-hidden size={18} /></span>
+                  <Image className="mt-4 rounded-lg" src="/images/summit/venue-qr.png"
+                    width={180} height={180} alt="Scan to open IIT Madras Research Park in Google Maps" unoptimized />
+                  <span className="mt-2 block text-sm">Scan to open Google Maps</span>
                 </a>
               </div>
               <div>
