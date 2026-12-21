@@ -14,7 +14,6 @@ const NAV_LINKS: NavLink[] = [
   { label: "Our Companies", href: "/companies" },
   { label: "Services", href: "/services" },
   { label: "Conference 2026", href: "/conference" },
-  { label: "Ignite 2026", href: "/ignite" },
   { label: "Summit 2027", href: "/summit" },
   { label: "Contact", href: "/contact" },
 ];
