@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { NavLink } from "./Navbar";
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
 };
 
 const NavbarMobile: React.FC<Props> = ({ links }) => {
+    const pathname = usePathname();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -126,23 +128,24 @@ const NavbarMobile: React.FC<Props> = ({ links }) => {
             {/* Mobile Menu */}
             <div
                 className={`overflow-hidden transition-all duration-600 ease-out
-                    ${open ? "max-h-[520px] opacity-100 mt-4" : "max-h-0 opacity-0 mt-0"}
+                    ${open ? "max-h-[min(520px,70dvh)] overflow-y-auto opacity-100 mt-4" : "max-h-0 opacity-0 mt-0"}
                 `}
             >
                 <div className="space-y-3">
                     {links.map((link, index) => {
-                        const isHome = link.label === "Home";
+                        const isActive = pathname === link.href;
 
                         return (
                             <a
                                 key={link.label}
                                 href={link.href}
+                                aria-current={isActive ? "page" : undefined}
                                 onClick={handleLinkClick}
                                 className={`
                                     block px-3 py-2 rounded-md transform transition-all duration-500 ease-out
                                     hover:bg-gray-800 active:bg-gray-700
                                     ${open ? "translate-x-0 opacity-100 scale-100" : "translate-x-8 opacity-0 scale-95"}
-                                    ${isHome ? "text-amber-500 font-semibold bg-gray-800" : "text-white hover:text-amber-500"}
+                                    ${isActive ? "text-amber-500 font-semibold bg-gray-800" : "text-white hover:text-amber-500"}
                                 `}
                                 style={{
                                     transitionDelay: open ? `${index * 70}ms` : `${(links.length - index) * 40}ms`,
