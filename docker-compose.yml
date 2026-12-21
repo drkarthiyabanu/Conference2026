@@ -8,11 +8,10 @@ services:
     container_name: inspire-conference-app
     ports:
       - "3000:3000"
-    volumes:
-      - summit-visitors:/app/.visitor-data
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - MONGODB_URI=${MONGODB_URI:-}
       # Add your environment variables here
     restart: unless-stopped
     networks:
@@ -23,9 +22,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
-
-volumes:
-  summit-visitors:
 
 networks:
   inspire-network:

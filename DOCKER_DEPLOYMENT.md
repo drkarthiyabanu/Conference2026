@@ -44,7 +44,7 @@ This guide explains how to build and deploy your Next.js application using Docke
 
 2. **Run the container:**
    ```bash
-   docker run -d --name inspire-app -p 3000:3000 -v summit-visitors:/app/.visitor-data inspire-conference:latest
+   docker run -d --name inspire-app -p 3000:3000 --env-file .env.production.local inspire-conference:latest
    ```
 
 3. **Access the application:**
@@ -73,30 +73,24 @@ docker-compose up -d --env-file .env.production.local
 docker run -d \
   --name inspire-app \
   -p 3000:3000 \
-  -v summit-visitors:/app/.visitor-data \
   --env-file .env.production.local \
   inspire-conference:latest
 ```
 
 ## Summit visitor count
 
-Keep the same writable volume mounted at `/app/.visitor-data` across deployments.
-The Summit counter stores one empty file per hashed browser ID under `TechSummit2027`.
-The first unique visitor sees 201. Reloading the page with the same browser ID does
-not increment the count. Use a shared volume if running multiple replicas.
-The read-only endpoint `/api/summit/visits` returns the number of unique browsers
-before the display offset. Do not delete the volume during upgrades.
+The Summit counter stores a hash of each browser ID in MongoDB, so counts persist
+across deployments and function instances. Configure `MONGODB_URI` in the
+production environment (including Vercel) before deploying. Reloading the page
+with the same browser ID does not increment the count. The `/api/summit/visits`
+endpoint returns the number of unique browsers before the display offset.
 
 ## Database Connection
 
-If you're using MongoDB:
+Configure the `MONGODB_URI` environment variable with a MongoDB connection string:
 
-1. **With Docker Compose:** The `mongodb` service is included. Update your code to use:
-   ```
-   mongodb://admin:password123@mongodb:27017/inspire?authSource=admin
-   ```
-
-2. **With External MongoDB:** Update your connection string in environment variables.
+For Docker Compose, pass the variable with `--env-file .env.production.local`.
+For Vercel, add it to the project's environment variables for Production.
 
 ## Deployment to Production
 
