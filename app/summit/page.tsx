@@ -29,7 +29,7 @@ const enquiry = new URLSearchParams({
 }).toString().replaceAll("+", "%20");
 const highlights = [
   { icon: BookOpen, value: "9", label: "Research tracks", href: "#programme" },
-  { icon: Trophy, value: "₹30,000", label: "Pitch prize pool", href: "#programme" },
+  { icon: Trophy, value: "₹30,000", label: "Pitch prize pool", href: "#ignite-pitch" },
   { icon: Ticket, value: "₹599", label: "Delegate pass", href: "#registration" },
   { icon: CalendarClock, value: "12 Feb", label: "Registration closes", href: "#dates" },
 ];
@@ -139,6 +139,9 @@ export default function SummitPage() {
             </div>
             <h3 className="mt-10">Registration fees</h3>
             <p>Early bird rates apply through 15 January. Regular rates apply through 12 February. International prices in US dollars show early bird / regular rates.</p>
+            <a className={styles.link} href={`mailto:${email}?subject=Inspire%20Tech%20Summit%202027%20registration`}>
+              <Mail aria-hidden size={18} className="shrink-0" /> Ask about papers, pitches, award nominations or stalls
+            </a>
             {fees.map(({category, rows}) => (
               <table key={category} className={styles.fees}>
                 <caption>{category}</caption>

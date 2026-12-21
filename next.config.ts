@@ -10,6 +10,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Docker optimization: Output standalone build
   output: 'standalone',
+  // Local visitor records must never be copied into a deployment.
+  outputFileTracingExcludes: {
+    '/*': ['./.visitor-data/**/*'],
+  },
 
   // Configuration to allow external images
   images: {

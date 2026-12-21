@@ -40,11 +40,19 @@ const sessions = [
     content: (
       <>
         <p>Students from any discipline at a recognised college or university and recent graduates can enter. Each college can send up to three teams of three members each.</p>
-        <h3>What to pitch</h3>
-        <p>Bring an idea, prototype, MVP, launched product, research with commercial potential or a social enterprise. Submit your deck of up to 15 slides by <strong>15 February 2027</strong>.</p>
-        <p>You have seven minutes to pitch and three minutes for questions from founders, senior technologists and investors. The jury scores problem clarity, innovation, feasibility, and impact and business potential out of 25 points each.</p>
-        <h3>₹30,000 prize pool</h3>
-        <p>Each day, the winner receives ₹10,000 and a trophy, and the runner-up receives ₹5,000. There are also special recognition awards and internship opportunities across Inspire Softech Group companies. Pitch abstracts will appear in the proceedings.</p>
+        <h3>Open theme</h3>
+        <p>Pitch an idea, prototype, MVP, launched product, research with commercial potential or a social enterprise. Submit your deck of up to 15 slides by <strong>15 February 2027</strong>.</p>
+        <p>You have seven minutes to pitch and three minutes for questions from founders, senior technologists and investors.</p>
+        <h3>Judging criteria · 25 points each</h3>
+        <ul className="list-disc pl-5 marker:text-amber-400">
+          <li>Problem clarity</li>
+          <li>Innovation</li>
+          <li>Feasibility</li>
+          <li>Impact and business potential</li>
+        </ul>
+        <h3 id="ignite-pitch" className="scroll-mt-28">₹30,000 prize pool</h3>
+        <p>On each day, the winner receives <strong>₹10,000 and a trophy</strong> and the runner-up receives <strong>₹5,000</strong>. The jury also gives special recognition awards.</p>
+        <p>Inspire Softech Group companies offer internship opportunities. Pitch abstracts will appear in the proceedings.</p>
       </>
     ),
   },
@@ -53,11 +61,11 @@ const sessions = [
     subtitle: "Day 1 in Chennai",
     icon: MessagesSquare,
     image: "panel",
-    content: <p>Join a moderated discussion with industry leaders, academics, startup founders and investors at IIT Madras Research Park. The organisers will announce the theme and panellists closer to the summit.</p>,
+    content: <p>Join industry leaders, academics, startup founders and investors for a moderated discussion at IIT Madras Research Park on 19 February. The organisers will announce the theme and panellists later.</p>,
   },
   {
-    title: "Global Excellence Awards",
-    subtitle: "2027 nominations",
+    title: "Global Excellence Awards 2027",
+    subtitle: "Award nominations",
     icon: Trophy,
     image: "awards",
     content: (
@@ -76,7 +84,7 @@ const sessions = [
     image: "exhibition",
     content: (
       <>
-        <p>Companies, startups, edtech firms and institutions can showcase their products and services at IT and technology stalls. Food vendors can sell fast food, snacks, tea and coffee directly to visitors.</p>
+        <p>On 19 February, companies, startups, edtech firms and institutions can showcase their products and services at IT and technology stalls. Food vendors can sell fast food, snacks, tea and coffee directly to visitors.</p>
         <p>Each stall includes a table, two chairs and two lunch passes.</p>
       </>
     ),
@@ -88,12 +96,15 @@ export default function Programme() {
     <section id="programme" className={styles.section}>
       <p className={styles.kicker}>What’s on</p>
       <h2>Summit programme</h2>
+      <p className="mb-7 max-w-3xl">The fourth Inspire Tech Summit brings together an international research conference, INSPIRE IGNITE, the inter-college startup showcase, and the Global Excellence Awards 2027.</p>
       {sessions.map(({ title, subtitle, icon: Icon, image, content }, index) => (
         <details key={title} className={styles.session} open={index === 0}>
           <summary>
             <Icon aria-hidden size={23} className="text-amber-400" />
-            <span className="flex-1">{title}</span>
-            <span className="hidden text-sm font-normal text-slate-300 sm:block">{subtitle}</span>
+            <span className="flex-1 sm:flex sm:items-center sm:justify-between">
+              {title}
+              <span className="block text-sm font-normal text-slate-300">{subtitle}</span>
+            </span>
             <ChevronDown aria-hidden size={20} />
           </summary>
           <div className="grid items-start gap-6 pb-7 lg:grid-cols-[2fr_3fr] lg:gap-10">

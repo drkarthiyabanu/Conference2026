@@ -44,7 +44,7 @@ This guide explains how to build and deploy your Next.js application using Docke
 
 2. **Run the container:**
    ```bash
-   docker run -d --name inspire-app -p 3000:3000 inspire-conference:latest
+   docker run -d --name inspire-app -p 3000:3000 -v summit-visitors:/app/.visitor-data inspire-conference:latest
    ```
 
 3. **Access the application:**
@@ -73,9 +73,19 @@ docker-compose up -d --env-file .env.production.local
 docker run -d \
   --name inspire-app \
   -p 3000:3000 \
+  -v summit-visitors:/app/.visitor-data \
   --env-file .env.production.local \
   inspire-conference:latest
 ```
+
+## Summit visitor count
+
+Keep the same writable volume mounted at `/app/.visitor-data` across deployments.
+The Summit counter stores one empty file per hashed browser ID under `TechSummit2027`.
+The first unique visitor sees 201. Reloading the page with the same browser ID does
+not increment the count. Use a shared volume if running multiple replicas.
+The read-only endpoint `/api/summit/visits` returns the number of unique browsers
+before the display offset. Do not delete the volume during upgrades.
 
 ## Database Connection
 
@@ -189,7 +199,7 @@ docker logs inspire-app
 ### Port already in use
 ```bash
 # Change port mapping in docker-compose.yml or use:
-docker run -p 8000:3000 inspire-conference:latest
+docker run -p 8000:3000 -v summit-visitors:/app/.visitor-data inspire-conference:latest
 ```
 
 ### Build fails

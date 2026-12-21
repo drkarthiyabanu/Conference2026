@@ -34,7 +34,7 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
 # Set own by nextjs user
-RUN chown -R nextjs:nodejs /app
+RUN mkdir -p /app/.visitor-data && chown -R nextjs:nodejs /app
 
 USER nextjs
 
